@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranaclimb – Love Breathe Climb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --magenta: #ff00ff;
+      --lime: #AAFF00;
+      --sky: #89CFF0;
+      --white: #ffffff;
+      --off-white: #f9f9f7;
+      --ink: #2d2d3a;
+      --ink-soft: #444455;
+      --mid: #777788;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--magenta);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: var(--magenta);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--magenta); }
+
+    .nav-links a.active { color: var(--magenta); border-bottom: 2px solid var(--lime); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      transition: 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 2rem 4rem;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle background grid */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(170,255,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(170,255,0,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      width: min(520px, 88vw);
+      animation: fadeDown 0.9s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .hero-tagline {
+      margin-top: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+      animation: fadeUp 1s 0.3s cubic-bezier(.22,1,.36,1) both;
+      text-align: center;
+    }
+
+    .hero-tagline span {
+      color: var(--magenta);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1s 0.5s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .btn-primary {
+      background: var(--magenta);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #cc00cc; transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 0.8rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--magenta); color: var(--magenta); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { width: 18px; opacity: 0.5; }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .section-body {
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 680px;
+    }
+
+    /* ─── METHODOLOGY ─── */
+    #methodology {
+      background: var(--off-white);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .method-card {
+      background: var(--white);
+      border-top: 3px solid var(--lime);
+      padding: 2rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .method-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+    .method-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--magenta), var(--sky));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .method-card:hover::after { transform: scaleX(1); }
+
+    .method-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--lime);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .method-heading {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+    }
+
+    .method-text {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    /* ─── REMOTE BREATHING ASSESSMENT ─── */
+    #assessment {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    #assessment .section-title { color: var(--white); }
+    #assessment .section-body { color: rgba(255,255,255,0.72); }
+
+    .assess-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: center;
+    }
+
+    .assess-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.6rem;
+    }
+
+    .assess-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .assess-list li::before {
+      content: '→';
+      color: var(--lime);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .assess-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breath-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, var(--magenta) 0%, transparent 65%),
+                  radial-gradient(circle at 70% 70%, var(--sky) 0%, transparent 60%);
+      opacity: 0.35;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    /* ─── COACHING PROTOCOL ─── */
+    #protocol {
+      background: var(--white);
+    }
+
+    .protocol-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 3rem;
+      border-left: 2px solid var(--magenta);
+      padding-left: 2.5rem;
+    }
+
+    .protocol-step {
+      position: relative;
+      padding-bottom: 2.8rem;
+    }
+
+    .protocol-step::before {
+      content: '';
+      position: absolute;
+      left: -2.65rem;
+      top: 0.25rem;
+      width: 12px;
+      height: 12px;
+      background: var(--lime);
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--magenta);
+    }
+
+    .step-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      margin-bottom: 0.3rem;
+    }
+
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-body {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      max-width: 600px;
+    }
+
+    /* ─── THE APP ─── */
+    #app {
+      background: linear-gradient(135deg, #f0fff0, #e0f4ff);
+    }
+
+    .app-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .app-mockup {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      background: var(--ink);
+      border-radius: 36px;
+      padding: 1.2rem;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+
+    .app-screen {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 1.8rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      min-height: 420px;
+    }
+
+    .app-screen-header {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--magenta);
+      letter-spacing: 0.06em;
+    }
+
+    .app-bar {
+      height: 10px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--magenta), var(--sky));
+    }
+    .app-bar.short { width: 60%; background: linear-gradient(90deg, var(--lime), var(--sky)); }
+    .app-bar.mid { width: 80%; }
+
+    .app-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid var(--magenta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5rem auto;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--magenta);
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    /* ─── COACHING ─── */
+    #coaching {
+      background: var(--off-white);
+    }
+
+    .coaching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .coaching-card {
+      background: var(--white);
+      padding: 2.4rem 2rem;
+      border: 1.5px solid transparent;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .coaching-card:hover {
+      border-color: var(--magenta);
+      box-shadow: 0 8px 40px rgba(255,0,255,0.1);
+      transform: translateY(-3px);
+    }
+
+    .cc-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--magenta);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+    }
+
+    .cc-title {
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cc-body {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .cc-price {
+      margin-top: 1.2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--magenta);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── THE BOOK ─── */
+    #book {
+      background: var(--magenta);
+      color: var(--white);
+    }
+
+    #book .section-title { color: var(--white); }
+
+    .book-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .book-cover {
+      width: 200px;
+      background: var(--white);
+      border-radius: 4px 12px 12px 4px;
+      padding: 2rem 1.5rem;
+      box-shadow: -8px 8px 0 rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      min-height: 280px;
+      justify-content: center;
+    }
+
+    .book-cover-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--magenta);
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+    }
+
+    .book-cover-sub {
+      font-size: 0.65rem;
+      color: var(--ink);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .book-cover-line {
+      width: 40px;
+      height: 2px;
+      background: var(--lime);
+    }
+
+    .book-body {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .book-body .btn-primary {
+      background: var(--lime);
+      color: var(--ink);
+      margin-top: 1.6rem;
+      display: inline-block;
+    }
+    .book-body .btn-primary:hover { background: #88cc00; }
+
+    /* ─── PHOTOS / VIDEOS ─── */
+    #media {
+      background: var(--white);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin-top: 3rem;
+    }
+
+    .media-thumb {
+      aspect-ratio: 1;
+      background: var(--off-white);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .media-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,0,255,0.15), rgba(137,207,240,0.15));
+    }
+
+    .media-thumb .thumb-label {
+      position: absolute;
+      bottom: 0.7rem;
+      left: 0.7rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .media-thumb:hover::before {
+      background: linear-gradient(135deg, rgba(255,0,255,0.4), rgba(137,207,240,0.35));
+    }
+
+    .media-thumb-large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    /* Placeholder art for thumbs */
+    .thumb-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── BLOG ─── */
+    #blog {
+      background: var(--off-white);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .blog-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+
+    .blog-card-img {
+      height: 180px;
+      background: linear-gradient(135deg, var(--sky), #d0eaff);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .blog-card-img .blog-img-decor {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .blog-card-content {
+      padding: 1.6rem;
+    }
+
+    .blog-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 0.7rem;
+    }
+
+    .blog-excerpt {
+      font-size: 0.85rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .blog-meta {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: var(--mid);
+    }
+
+    /* ─── ANNIE ─── */
+    #annie {
+      background: var(--white);
+    }
+
+    .annie-split {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .annie-portrait {
+      position: relative;
+    }
+
+    .annie-portrait-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #ffe0ff, var(--sky) 60%, var(--lime));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .annie-portrait-frame::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+
+    .annie-portrait-label {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--lime);
+      padding: 0.7rem 1.2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .annie-bio {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .annie-bio p + p { margin-top: 1.2rem; }
+
+    .annie-highlight {
+      margin: 2rem 0;
+      border-left: 3px solid var(--magenta);
+      padding-left: 1.4rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.6rem;
+    }
+
+    .cred-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      background: var(--off-white);
+      border: 1px solid #ddd;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.75);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--magenta);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      max-width: 320px;
+    }
+
+    .footer-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+      color: var(--sky);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-email:hover { color: var(--magenta); }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-icon:hover {
+      border-color: var(--magenta);
+      color: var(--white);
+      background: var(--magenta);
+    }
+
+    .footer-col h4 {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--magenta); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.8rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--magenta); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* fade-in-on-scroll via JS observer */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 56px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--magenta);
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        z-index: 99;
+      }
+      .assess-split,
+      .app-split,
+      .book-layout,
+      .annie-split { grid-template-columns: 1fr; gap: 2.5rem; }
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+      .media-thumb-large { grid-column: span 1; grid-row: span 1; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 4rem 1.2rem; }
+      .media-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <a class="nav-logo" href="#hero">PRANACLIMB</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#methodology">Methodology</a></li>
+      <li><a href="#assessment">Breathing Assessment</a></li>
+      <li><a href="#protocol">Coaching Protocol</a></li>
+      <li><a href="#app">The App</a></li>
+      <li><a href="#coaching">Coaching</a></li>
+      <li><a href="#book">The Book</a></li>
+      <li><a href="#media">Photos / Videos</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#annie">Annie</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <img
+      class="hero-logo"
+      src="Pranaclimb_Ltd_Annie_Anderson_.jpg"
+      alt="Pranaclimb – Love Breathe Climb"
+    />
+    <p class="hero-tagline">
+      <span>The Science of Breathing</span> for Climbing Performance
+    </p>
+    <div class="hero-cta-row">
+      <a href="#assessment" class="btn-primary">Book Your Assessment</a>
+      <a href="#methodology" class="btn-secondary">Explore the Method</a>
+    </div>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      scroll
+    </div>
+  </section>
+
+  <!-- ═══ METHODOLOGY ═══ -->
+  <section id="methodology">
+    <div class="section-inner">
+      <p class="section-label reveal">The Pranaclimb Way</p>
+      <h2 class="section-title reveal">Methodology</h2>
+      <p class="section-body reveal">
+        Pranaclimb bridges the ancient wisdom of pranayama with modern sports science to give climbers a measurable edge. The methodology is structured around four pillars that together transform how you breathe — on the wall and off it.
+      </p>
+
+      <div class="method-grid">
+        <div class="method-card reveal">
+          <div class="method-num">01</div>
+          <div class="method-heading">Assess Your Baseline</div>
+          <p class="method-text">Identify dysfunctional breathing patterns that are silently limiting your endurance, recovery, and focus on the wall.</p>
+        </div>
+        <div class="method-card reveal">
+          <div class="method-num">02</div>
+          <div class="method-heading">Retrain the Pattern</div>
+          <p class="method-text">Targeted drills and daily practices rebuild healthy breathing mechanics at rest — the foundation for performance under stress.</p>
+        </div>
+        <div class="method-card reveal">
+          <div class="method-num">03</div>
+          <div class="method-heading">Integrate on the Wall</div>
+          <p class="method-text">Carry new patterns into climbing sessions. Learn to use the exhale, manage CO₂ tolerance, and stay calm in the crux.</p>
+        </div>
+        <div class="method-card reveal">
+          <div class="method-num">04</div>
+          <div class="method-heading">Sustain & Progress</div>
+          <p class="method-text">Build long-term protocols for peak performance, injury prevention, and mental resilience across your climbing seasons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ REMOTE BREATHING ASSESSMENT ═══ -->
+  <section id="assessment">
+    <div class="section-inner">
+      <p class="section-label reveal" style="color:var(--lime)">Start Here</p>
+      <h2 class="section-title reveal">Remote Breathing Assessment</h2>
+      <div class="assess-split">
+        <div>
+          <p class="section-body reveal">
+            Your journey begins with a comprehensive remote assessment. Using video analysis and structured testing, Annie evaluates your breathing biomechanics, CO₂ tolerance, and movement-breathing coordination — all from the comfort of your home.
+          </p>
+          <ul class="assess-list reveal">
+            <li>Full breathing pattern analysis via video call</li>
+            <li>CO₂ tolerance and breath-hold baseline tests</li>
+            <li>Movement-specific breathing assessment</li>
+            <li>Detailed written report with personalised findings</li>
+            <li>Priority areas identified and ranked</li>
+            <li>60-minute session with Annie directly</li>
+          </ul>
+          <div style="margin-top:2rem;" class="reveal">
+            <a href="/cdn-cgi/l/email-protection#b0d1deded9d5f0c0c2d1ded1d3dcd9ddd29ed3dfdd" class="btn-primary">Book Your Assessment</a>
+          </div>
+        </div>
+        <div class="assess-visual reveal">
+          <div class="breath-circle"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COACHING PROTOCOL ═══ -->
+  <section id="protocol">
+    <div class="section-inner">
+      <p class="section-label reveal">How It Works</p>
+      <h2 class="section-title reveal">Coaching Protocol</h2>
+      <p class="section-body reveal">
+        Every Pranaclimb coaching engagement follows a tested, evidence-informed protocol designed to create real, lasting change in the shortest time possible.
+      </p>
+
+      <div class="protocol-steps">
+        <div class="protocol-step reveal">
+          <p class="step-label">Phase 1</p>
+          <h3 class="step-title">Remote Breathing Assessment</h3>
+          <p class="step-body">We start with a full evaluation of your breathing mechanics, habits, and history. This is the diagnostic foundation everything else builds on.</p>
+        </div>
+        <div class="protocol-step reveal">
+          <p class="step-label">Phase 2</p>
+          <h3 class="step-title">Personalised Programme Design</h3>
+          <p class="step-body">Annie creates a bespoke daily breathing programme tailored to your specific dysfunctions, goals, and climbing schedule.</p>
+        </div>
+        <div class="protocol-step reveal">
+          <p class="step-label">Phase 3</p>
+          <h3 class="step-title">Weekly Coaching Sessions</h3>
+          <p class="step-body">Regular 1:1 sessions track progress, refine technique, and advance your programme as your nervous system adapts.</p>
+        </div>
+        <div class="protocol-step reveal">
+          <p class="step-label">Phase 4</p>
+          <h3 class="step-title">Wall Integration & Performance Testing</h3>
+          <p class="step-body">We bring your new breath patterns into live climbing — testing under exertion, reviewing video, and measuring performance gains.</p>
+        </div>
+        <div class="protocol-step reveal">
+          <p class="step-label">Phase 5</p>
+          <h3 class="step-title">Long-Term Maintenance Plan</h3>
+          <p class="step-body">A self-led maintenance protocol ensures your gains compound over months and seasons, not just weeks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ THE APP ═══ -->
+  <section id="app">
+    <div class="section-inner">
+      <p class="section-label reveal">In Your Pocket</p>
+      <h2 class="section-title reveal">The App</h2>
+      <div class="app-split">
+        <div class="reveal">
+          <p class="section-body">
+            The Pranaclimb app brings your personalised breathing programme to your phone. Guided sessions, progress tracking, and reminders keep you consistent — whether you're at the wall, at home, or travelling for a climbing trip.
+          </p>
+          <ul class="assess-list" style="margin-top:1.6rem; color:var(--ink-soft);">
+            <li style="color:var(--ink-soft)">Guided breath sessions with audio cues</li>
+            <li style="color:var(--ink-soft)">CO₂ tolerance training timers</li>
+            <li style="color:var(--ink-soft)">Daily practice reminders</li>
+            <li style="color:var(--ink-soft)">Progress logs and streak tracking</li>
+            <li style="color:var(--ink-soft)">Pre-climb activation routines</li>
+          </ul>
+          <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+            <a href="#" class="btn-primary">App Store</a>
+            <a href="#" class="btn-secondary">Google Play</a>
+          </div>
+        </div>
+        <div class="reveal" style="display:flex;justify-content:center;">
+          <div class="app-mockup">
+            <div class="app-screen">
+              <div class="app-screen-header">PRANACLIMB</div>
+              <div style="font-size:0.72rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">Today's Session</div>
+              <div class="app-bar"></div>
+              <div class="app-bar short"></div>
+              <div class="app-circle">BREATHE</div>
+              <div class="app-bar mid"></div>
+              <div class="app-bar short"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:0.5rem;">
+                <span style="font-size:0.72rem;color:var(--mid);">5 min warm-up</span>
+                <span style="font-size:0.72rem;color:var(--magenta);font-weight:500;">Day 14 🔥</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COACHING ═══ -->
+  <section id="coaching">
+    <div class="section-inner">
+      <p class="section-label reveal">Work With Annie</p>
+      <h2 class="section-title reveal">Coaching</h2>
+      <p class="section-body reveal">
+        Whether you want a one-off assessment or a full transformation programme, there's a coaching option to match your goals and schedule.
+      </p>
+
+      <div class="coaching-grid">
+        <div class="coaching-card reveal">
+          <div class="cc-icon">🧘</div>
+          <div class="cc-title">Starter Assessment</div>
+          <p class="cc-body">A single comprehensive session to diagnose your breathing patterns and get a personalised report with immediate priorities.</p>
+          <div class="cc-price">Single Session</div>
+          <a href="/cdn-cgi/l/email-protection#4c2d222225290c3c3e2d222d2f2025212e622f2321" class="btn-primary" style="margin-top:1rem;display:inline-block;font-size:0.75rem;">Book Now</a>
+        </div>
+        <div class="coaching-card reveal">
+          <div class="cc-icon">🧗</div>
+          <div class="cc-title">6-Week Transformation</div>
+          <p class="cc-body">The full Pranaclimb protocol. Assessment, custom programme, weekly sessions, wall integration, and a long-term plan.</p>
+          <div class="cc-price">6 Weeks</div>
+          <a href="/cdn-cgi/l/email-protection#d5b4bbbbbcb095a5a7b4bbb4b6b9bcb8b7fbb6bab8" class="btn-primary" style="margin-top:1rem;display:inline-block;font-size:0.75rem;">Enquire</a>
+        </div>
+        <div class="coaching-card reveal">
+          <div class="cc-icon">🏆</div>
+          <div class="cc-title">Elite Performance Package</div>
+          <p class="cc-body">For competitive climbers and teams. Full periodisation, performance testing, and ongoing support across your season.</p>
+          <div class="cc-price">Bespoke</div>
+          <a href="/cdn-cgi/l/email-protection#3d5c535354587d4d4f5c535c5e5154505f135e5250" class="btn-primary" style="margin-top:1rem;display:inline-block;font-size:0.75rem;">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ THE BOOK ═══ -->
+  <section id="book">
+    <div class="section-inner">
+      <p class="section-label reveal" style="color:rgba(255,255,255,0.6)">Published</p>
+      <h2 class="section-title reveal">The Book</h2>
+      <div class="book-layout">
+        <div class="book-cover reveal">
+          <div class="book-cover-line"></div>
+          <div class="book-cover-title">PRANA<br>CLIMB</div>
+          <div class="book-cover-sub">The Science of Breathing for Climbing Performance</div>
+          <div class="book-cover-line"></div>
+          <div style="font-size:0.65rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">Annie Anderson</div>
+        </div>
+        <div class="book-body reveal">
+          <p>
+            <em>Pranaclimb</em> is the definitive guide to breathing for rock climbers — written by a certified breathing coach and passionate climber who has spent years distilling the science into practical, field-tested techniques.
+          </p>
+          <p style="margin-top:1rem;">
+            From the physiology of CO₂ tolerance to breath cues for the crux, this book gives you everything you need to make breathing your greatest competitive advantage.
+          </p>
+          <a href="#" class="btn-primary">Order Your Copy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PHOTOS / VIDEOS ═══ -->
+  <section id="media">
+    <div class="section-inner">
+      <p class="section-label reveal">Gallery</p>
+      <h2 class="section-title reveal">Photos &amp; Videos</h2>
+      <p class="section-body reveal">Behind the scenes, on the wall, and in the studio.</p>
+
+      <div class="media-grid reveal">
+        <div class="media-thumb media-thumb-large">
+          <div class="thumb-art">
+            <svg viewBox="0 0 200 200" width="80" opacity="0.15">
+              <circle cx="100" cy="80" r="35" fill="#ff00ff"/>
+              <ellipse cx="100" cy="155" rx="55" ry="45" fill="#ff00ff"/>
+            </svg>
+          </div>
+          <span class="thumb-label">On The Wall</span>
+        </div>
+        <div class="media-thumb">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#ffe0ff,#e0f4ff);">
+            <svg viewBox="0 0 100 100" width="40" opacity="0.2"><circle cx="50" cy="50" r="40" stroke="#ff00ff" stroke-width="4" fill="none"/></svg>
+          </div>
+          <span class="thumb-label">Breathwork</span>
+        </div>
+        <div class="media-thumb">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#e0ffcc,#d0eaff);">
+            <svg viewBox="0 0 100 100" width="40" opacity="0.2"><rect x="20" y="20" width="60" height="60" rx="4" stroke="#AAFF00" stroke-width="4" fill="none"/></svg>
+          </div>
+          <span class="thumb-label">Coaching</span>
+        </div>
+        <div class="media-thumb">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#d0eaff,#ffe0ff);">
+            <svg viewBox="0 0 100 100" width="40" opacity="0.2"><polygon points="50,10 90,90 10,90" stroke="#89CFF0" stroke-width="4" fill="none"/></svg>
+          </div>
+          <span class="thumb-label">Events</span>
+        </div>
+        <div class="media-thumb">
+          <div class="thumb-art" style="background:linear-gradient(135deg,#fff0e0,#e0ffcc);">
+            <svg viewBox="0 0 100 100" width="40" opacity="0.2"><circle cx="50" cy="50" r="30" stroke="#AAFF00" stroke-width="4" fill="none"/><circle cx="50" cy="50" r="15" stroke="#AAFF00" stroke-width="2" fill="none"/></svg>
+          </div>
+          <span class="thumb-label">Outdoor</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;" class="reveal">
+        <a href="https://www.instagram.com/" target="_blank" class="btn-secondary">View Instagram →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BLOG ═══ -->
+  <section id="blog">
+    <div class="section-inner">
+      <p class="section-label reveal">Latest</p>
+      <h2 class="section-title reveal">Blog</h2>
+
+      <div class="blog-grid">
+        <div class="blog-card reveal">
+          <div class="blog-card-img" style="background:linear-gradient(135deg,#ffe0ff,#89CFF0);">
+            <div class="blog-img-decor"></div>
+          </div>
+          <div class="blog-card-content">
+            <p class="blog-tag">Breathing Science</p>
+            <h3 class="blog-title">Why CO₂ Tolerance is the Climber's Hidden Superpower</h3>
+            <p class="blog-excerpt">Most climbers are unknowingly hyperventilating on the wall. Here's what the science says — and what to do about it.</p>
+            <p class="blog-meta">Annie Anderson · 8 min read</p>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-img" style="background:linear-gradient(135deg,#d0ffcc,#89CFF0);">
+            <div class="blog-img-decor"></div>
+          </div>
+          <div class="blog-card-content">
+            <p class="blog-tag">Performance</p>
+            <h3 class="blog-title">Three Breath Cues to Use Before Your Next Crux Move</h3>
+            <p class="blog-excerpt">Simple, immediately applicable techniques to keep your nervous system calm when it matters most.</p>
+            <p class="blog-meta">Annie Anderson · 5 min read</p>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-img" style="background:linear-gradient(135deg,#ffe0ff,#fff0cc);">
+            <div class="blog-img-decor"></div>
+          </div>
+          <div class="blog-card-content">
+            <p class="blog-tag">Recovery</p>
+            <h3 class="blog-title">Breathwork for Faster Climbing Recovery: The Protocol I Use</h3>
+            <p class="blog-excerpt">How a 10-minute post-session breathing routine can dramatically accelerate recovery and reduce next-day fatigue.</p>
+            <p class="blog-meta">Annie Anderson · 6 min read</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ANNIE ═══ -->
+  <section id="annie">
+    <div class="section-inner">
+      <p class="section-label reveal">The Person Behind It</p>
+      <h2 class="section-title reveal">Annie Anderson</h2>
+      <div class="annie-split">
+        <div class="annie-portrait reveal">
+          <div class="annie-portrait-frame"></div>
+          <div class="annie-portrait-label">LOVE BREATHE CLIMB</div>
+        </div>
+        <div class="reveal">
+          <div class="annie-bio">
+            <p>
+              Annie Anderson is a certified breathing coach, functional breathing practitioner, and passionate rock climber. After experiencing first-hand how transformative proper breathwork was for her own climbing, she committed to understanding the science — and sharing it.
+            </p>
+            <p>
+              Drawing on training in functional breathing, biomechanics, sports science, and yoga, Annie developed the Pranaclimb method to bridge two worlds that had never spoken to each other: the ancient practice of pranayama and the modern demands of performance climbing.
+            </p>
+          </div>
+          <blockquote class="annie-highlight">
+            "Breathing is the one system that crosses the boundary between conscious and unconscious. That's extraordinary — and completely untapped by most climbers."
+          </blockquote>
+          <div class="annie-bio">
+            <p>
+              She works with climbers of all levels — from enthusiastic beginners to competitive athletes — helping them unlock performance they didn't know they were leaving on the wall.
+            </p>
+          </div>
+          <div class="credentials">
+            <span class="cred-tag">Certified Breathing Coach</span>
+            <span class="cred-tag">Functional Breathing Practitioner</span>
+            <span class="cred-tag">Pranayama Instructor</span>
+            <span class="cred-tag">Rock Climber</span>
+            <span class="cred-tag">Author</span>
+          </div>
+          <div style="margin-top:2rem;">
+            <a href="/cdn-cgi/l/email-protection#80e1eeeee9e5c0f0f2e1eee1e3ece9ede2aee3efed" class="btn-primary">Work with Annie</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">PRANACLIMB</div>
+          <p>The Science of Breathing for Climbing Performance. Love Breathe Climb.</p>
+          <a href="/cdn-cgi/l/email-protection#43222d2d2a26033331222d22202f2a2e216d202c2e" class="footer-email">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            <span class="__cf_email__" data-cfemail="f1909f9f9894b18183909f90929d989c93df929e9c">[email&#160;protected]</span>
+          </a>
+          <div class="social-row">
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="#methodology">Methodology</a></li>
+            <li><a href="#assessment">Breathing Assessment</a></li>
+            <li><a href="#protocol">Coaching Protocol</a></li>
+            <li><a href="#app">The App</a></li>
+            <li><a href="#coaching">Coaching</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>More</h4>
+          <ul>
+            <li><a href="#book">The Book</a></li>
+            <li><a href="#media">Photos &amp; Videos</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#annie">About Annie</a></li>
+            <li><a href="/cdn-cgi/l/email-protection#e4858a8a8d81a49496858a8587888d8986ca878b89">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Pranaclimb Ltd · All rights reserved</span>
+        <span>
+          <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+          <a href="#">Terms</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ── Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Active nav link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = docume
